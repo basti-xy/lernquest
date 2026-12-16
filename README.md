@@ -35,7 +35,9 @@ derselben `*.github.io`-Adresse.
 
 ## Lernen
 
-- Jede Karte hat eine Lernstufe 0–5: falsch → 0, schwer → eine Stufe runter, gut → +1, leicht → +2.
+- Jede Karte hat eine Lernstufe 0–5: falsch → 3 Stufen runter (mind. 0), schwer bzw. fast richtig → Stufe bleibt
+  (mind. 1), gut → +1, leicht → +2. Eine gemeisterte Karte (Stufe 4–5) ist nach einem Fehler also erst nach einer
+  weiteren richtigen Antwort in einer späteren Runde wieder gemeistert.
 - Eine Runde (Standard 20 Karten) nimmt die schwächsten Karten zuerst, bei gleicher Stufe die am längsten nicht
   gesehenen – mit etwas Zufall, damit die Reihenfolge nie gleich ist. Es gibt keine Fälligkeiten nach Datum,
   „Lernen starten“ hat also immer etwas zu tun.

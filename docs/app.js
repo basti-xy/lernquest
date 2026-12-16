@@ -617,8 +617,9 @@ function distractors(c, deck, n) {
 }
 
 // =====================================================================
-// Lernstufen statt Zeitabständen: Jede Karte hat eine Stufe 0–5. Falsch → 0, schwer → −1 (mind. 1),
-// gut → +1, leicht → +2. Eine Runde nimmt die schwächsten Karten zuerst (bei gleicher Stufe die am
+// Lernstufen statt Zeitabständen: Jede Karte hat eine Stufe 0–5. Falsch → −3 (mind. 0), schwer bzw. fast
+// richtig → Stufe bleibt (mind. 1), gut → +1, leicht → +2. Nach einem Fehler muss eine gemeisterte Karte also
+// in einer späteren Runde noch einmal richtig sein, bevor sie wieder gemeistert ist. Eine Runde nimmt die schwächsten Karten zuerst (bei gleicher Stufe die am
 // längsten nicht gesehenen, mit etwas Zufall) – es gibt also immer etwas zu üben, unabhängig vom Datum.
 // Bewertung: 0 = nochmal, 1 = schwer, 2 = gut, 3 = leicht
 // =====================================================================
@@ -639,8 +640,8 @@ function boxOf(s) {
   return s.interval >= 10 ? 4 : s.interval >= 3 ? 2 : 1;
 }
 function nextBox(box, rating) {
-  if (rating === 0) return 0;
-  if (rating === 1) return Math.max(1, box - 1);
+  if (rating === 0) return Math.max(0, box - 3);
+  if (rating === 1) return Math.max(1, box);
   return Math.min(MAX_BOX, Math.max(1, box) + (rating === 3 ? 2 : 1));
 }
 
